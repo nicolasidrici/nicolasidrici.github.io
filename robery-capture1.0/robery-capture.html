@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Robbery-Capture</title>
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        background: #070b18;
+        color: white;
+    }
+
+    canvas {
+        display: block;
+        margin: auto;
+        background: linear-gradient(#0b1022, #050814);
+    }
+
+    #ui {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        font-size: 18px;
+        z-index: 2;
+    }
+
+    /* MENU */
+    #menu {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at center, #111a33, #050814);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 5;
+    }
+
+    #title {
+        font-size: 60px;
+        font-weight: bold;
+        margin-bottom: 20px;
+        color: #00ffcc;
+        text-shadow: 0 0 20px #00ffcc;
+    }
+
+    #playBtn {
+        padding: 15px 40px;
+        font-size: 24px;
+        background: #00ffcc;
+        border: none;
+        cursor: pointer;
+        border-radius: 10px;
+        font-weight: bold;
+    }
+
+    #playBtn:hover {
+        background: #00cfa3;
+    }
+</style>
+</head>
+<body>
+
+<div id="menu">
+    <div id="title">ROBBERY-CAPTURE</div>
+    <button id="playBtn">PLAY ▶</button>
+</div>
+
+<div id="ui">
+    💰 Argent: <span id="money">0</span> |
+    ⭐ Score: <span id="score">0</span> |
+    ❌ Erreurs: <span id="misses">0</span>/10
+</div>
+
+<canvas id="game" width="900" height="500"></canvas>
+<button id="fullscreenBtn" style="
+position:absolute;
+top:10px;
+right:10px;
+z-index:10;
+padding:10px;
+">
+Fullscreen
+</button>
+
+<script>
+
+
+const bankImg = new Image();
+bankImg.src = "images/bank.png";
+
+const robotImg = new Image();
+robotImg.src = "images/voleur.png";
+
+const playerImg = new Image();
+playerImg.src = "images/police.png";
+
+let assetsLoaded = false;
+
+let loaded = 0;
+const total = 3;
+
+function checkLoaded() {
+    loaded++;
+    if (loaded === total) {
+        assetsLoaded = true;
+    }
+}
+
+bankImg.onload = checkLoaded;
+robotImg.onload = checkLoaded;
+playerImg.onload = checkLoaded;
+
+// ensuite seulement ton jeu commence :
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+let robots = [];
+let bullets = [];
+
+let money = 0;
+let score = 0;
+let misses = 0;
+let gameOver = false;
+let started = false;
+
+let spawnInterval;
+
+function spawnRobot() {
+    robots.push({
+        x: canvas.width,
+        y: 260 + Math.random() * 120,
+        speed: 1.5 + Math.random() * 2 + score * 0.05,
+        size: 60 + Math.random() * 20
+    });
+}
+
+function startGame() {
+    if (!assetsLoaded) {
+        alert("Chargement des images...");
+        return;
+    }
+
+    robots = [];
+    bullets = [];
+    money = 0;
+    score = 0;
+    misses = 0;
+    gameOver = false;
+
+    document.getElementById("menu").style.display = "none";
+    started = true;
+
+    if (spawnInterval) clearInterval(spawnInterval);
+
+spawnInterval = setInterval(() => {
+    if (!gameOver) spawnRobot();
+}, 900);
+}
+document.getElementById("playBtn").addEventListener("click", startGame);
+
+canvas.addEventListener("click", (e) => {
+    if (!started || gameOver) return;
+
+    const rect = canvas.getBoundingClientRect();
+
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+
+    const mouseX = (e.clientX - rect.left) * scaleX;
+    const mouseY = (e.clientY - rect.top) * scaleY;
+
+    const playerX = 80;
+    const playerY = 280;
+    const playerSize = 80;
+
+    const startX = playerX + playerSize / 2;
+    const startY = playerY + playerSize / 2;
+
+    const targetX = mouseX;
+    const targetY = mouseY;
+
+    let dx = targetX - startX;
+    let dy = targetY - startY;
+
+    let dist = Math.sqrt(dx * dx + dy * dy);
+
+    if (dist === 0) return;
+
+    bullets.push({
+        x: startX,
+        y: startY,
+        vx: (dx / dist) * 10,
+        vy: (dy / dist) * 10
+    });
+});
+
+function update() {
+    if (!started || gameOver) return;
+
+    if (gameOver) {
+    clearInterval(spawnInterval);
+}
+
+    // robots
+    for (let i = robots.length - 1; i >= 0; i--) {
+        let r = robots[i];
+        r.x -= r.speed;
+
+        if (r.x < -60) {
+            robots.splice(i, 1);
+            misses++;
+            if (misses >= 10) gameOver = true;
+        }
+    }
+
+    // bullets
+    for (let i = bullets.length - 1; i >= 0; i--) {
+    let b = bullets[i];
+
+    b.x += b.vx;
+    b.y += b.vy;
+
+    for (let j = robots.length - 1; j >= 0; j--) {
+        let r = robots[j];
+
+        if (
+            b.x < r.x + r.size &&
+            b.x > r.x &&
+            b.y < r.y + r.size &&
+            b.y > r.y
+        ) {
+            robots.splice(j, 1);
+            bullets.splice(i, 1);
+            money += 10;
+            score += 1;
+            break;
+        }
+    }
+
+    if (b.x < 0 || b.x > canvas.width || b.y < 0 || b.y > canvas.height) {
+        bullets.splice(i, 1);
+    }
+}
+
+    document.getElementById("money").textContent = money;
+    document.getElementById("score").textContent = score;
+    document.getElementById("misses").textContent = misses;
+}
+
+/* ===================== */
+/* 🎨 DESSIN DU JEU      */
+/* ===================== */
+
+function drawBank() {
+    ctx.drawImage(bankImg, 650, 160, 220, 220);
+}
+
+function drawPlayer() {
+    ctx.drawImage(playerImg, 80, 280, 80, 80);
+}
+
+function drawRobot(r) {
+    ctx.drawImage(robotImg, r.x, r.y, r.size, r.size);
+}
+function drawBullet(b) {
+    ctx.fillStyle = "yellow";
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, 3, 0, Math.PI * 2);
+    ctx.fill();
+}
+
+function drawGround() {
+    ctx.fillStyle = "#0b1220";
+    ctx.fillRect(0, 340, canvas.width, 160);
+}
+
+function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    drawGround();
+    drawBank();
+    drawPlayer();
+
+    robots.forEach(drawRobot);
+    bullets.forEach(drawBullet);
+
+    if (gameOver) {
+        ctx.fillStyle = "white";
+        ctx.font = "50px Arial";
+        ctx.fillText("GAME OVER", 300, 250);
+    }
+}
+function loop() {
+    update();
+    draw();
+    requestAnimationFrame(loop);
+}
+
+loop();
+window.onload = () => {
+    document.getElementById("fullscreenBtn").addEventListener("click", () => {
+        const canvas = document.getElementById("game");
+        if (canvas.requestFullscreen) {
+            canvas.requestFullscreen();
+        }
+    });
+};
+</script>
+
+</body>
+</html>
