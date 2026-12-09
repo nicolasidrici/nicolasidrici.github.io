@@ -1,0 +1,366 @@
+
+<!DOCTYPE HTML>
+<html lang="fr">
+<head>
+    <title>Page de Nicolas Idrici</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+
+
+</head>
+
+<body class="is-preload">
+
+    <!-- Header -->
+    <div id="header">
+
+        <div class="top">
+
+            <!-- Logo -->
+            <div id="logo">
+                <span class="image avatar48">
+                    <img src="images/avatar.png" alt="Photo de Nicolas" />
+                </span>
+                <h1 id="title">Nicolas Idrici</h1>
+                <p>Étudiant à Montpellier</p>
+            </div>
+
+            <!-- Navigation -->
+            <nav id="nav">
+                <ul>
+                    <li><a href="#top" id="top-link"><span class="icon solid fa-home">Introduction</span></a></li>
+                    <li><a href="#about" id="about-link"><span class="icon solid fa-user">À propos de moi</span></a></li>
+                    <li><a href="#competences" id="competences-link"><span class="icon solid fa-tools">Mes compétences</span></a></li>
+                    <li><a href="#portfolio" id="portfolio-link"><span class="icon solid fa-th">Portfolio</span></a></li>
+                    <li><a href="#contact" id="contact-link"><span class="icon solid fa-envelope">Contact</span></a></li>
+                </ul>
+            </nav>
+
+        </div>
+
+        <div class="bottom">
+
+            <!-- Réseaux sociaux -->
+            <ul class="icons">
+                <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="icon brands fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+                <li><a href="https://www.instagram.com/" target="_blank" rel="noopener" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
+                <li><a href="mailto:TON-ADRESSE-MAIL" class="icon solid fa-envelope"><span class="label">E-mail</span></a></li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- Main -->
+    <div id="main">
+
+        <!-- Introduction / Bannière principale -->
+        <section id="top" class="one dark cover">
+            <div class="container">
+
+                <header>
+                    <h2>
+                        Bonjour, je suis <strong>Nicolas</strong>.
+                        <br />
+                        Étudiant en <strong>marketing digital</strong>
+                    </h2>
+
+                    <p>
+                        Bienvenue sur mon portfolio, entre commerce, digital et passion pour le sport.
+                        <br />
+                        Je suis étudiant en deuxième année de BUT Techniques de Commercialisation
+                        à l'IUT de Montpellier, parcours Marketing Digital, E-business et Entrepreneuriat.
+                    </p>
+                </header>
+
+                <footer>
+                    <a href="#about" class="button scrolly">Découvrir mon profil</a>
+                </footer>
+
+            </div>
+        </section>
+
+        <!-- À propos de moi -->
+        <section id="about" class="three">
+            <div class="container">
+
+                <header>
+                    <h2>À propos de moi</h2>
+                </header>
+
+                <!-- Remplace pic08.jpg par ta propre photo -->
+                <a href="#" class="image featured">
+                    <img src="images/pic08.jpg" alt="Photo de présentation de Nicolas" />
+                </a>
+
+                <p>
+                    <strong>1. Qui suis-je ?</strong><br /><br />
+
+                    Je suis une personne dynamique, motivée et curieuse, qui aime apprendre et relever de nouveaux défis.<br />
+                    Je suis passionné par le sport, notamment la musculation et la boxe.<br />
+                    J'aime également découvrir de nouvelles choses, travailler en équipe et développer mes compétences.
+
+                    <br /><br />
+                    <strong>2. Mes études</strong><br /><br />
+
+                    Je suis actuellement en deuxième année de BUT Techniques de Commercialisation à l'IUT de Montpellier, dans le parcours Marketing Digital, E-business et Entrepreneuriat.<br />
+                    Cette formation me permet de développer mes compétences en marketing, communication, vente et stratégie digitale.
+
+                    <br /><br />
+                    <strong>3. Mon projet professionnel</strong><br /><br />
+
+                    Mon objectif est de poursuivre mes études en master, idéalement en alternance, dans le domaine du marketing digital et du commerce.<br />
+                    À terme, j'aimerais accéder à un poste à responsabilités, notamment celui de directeur commercial, au sein d'une grande entreprise.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- Mes compétences -->
+        <section id="competences" class="three">
+            <div class="container">
+
+                <header>
+                    <h2>Mes compétences</h2>
+                </header>
+
+                <!-- Bannière compétences -->
+                <div id="competences-banner">
+                    <div>
+                        <h3>Mes compétences et mon savoir-faire</h3>
+                        <p>Marketing · Commerce · Communication · Digital</p>
+                    </div>
+                </div>
+
+                <p>
+                    Au cours de ma formation et de mes expériences,
+                    j'ai développé différentes compétences dans les domaines
+                    du marketing, du commerce et du digital.
+                </p>
+
+                <div class="row">
+
+                    <div class="col-6 col-12-mobile">
+                        <article class="item">
+                            <header>
+                                <h3>Marketing & Communication</h3>
+                            </header>
+                            <p>
+                                - Stratégie marketing<br />
+                                - Communication digitale<br />
+                                - Création de contenu<br />
+                                - Gestion des réseaux sociaux<br />
+                                - Promotion et publicité
+                            </p>
+                        </article>
+                    </div>
+
+                    <div class="col-6 col-12-mobile">
+                        <article class="item">
+                            <header>
+                                <h3>Commerce & Relation client</h3>
+                            </header>
+                            <p>
+                                - Techniques de vente<br />
+                                - Prospection commerciale<br />
+                                - Négociation<br />
+                                - Accueil et conseil client<br />
+                                - Fidélisation
+                            </p>
+                        </article>
+                    </div>
+
+                    <div class="col-6 col-12-mobile">
+                        <article class="item">
+                            <header>
+                                <h3>Compétences digitales</h3>
+                            </header>
+                            <p>
+                                - HTML et CSS<br />
+                                - Notions de conception web<br />
+                                - Création de sites internet<br />
+                                - Utilisation d'outils numériques<br />
+                                - Gestion de projets digitaux
+                            </p>
+                        </article>
+                    </div>
+
+                    <div class="col-6 col-12-mobile">
+                        <article class="item">
+                            <header>
+                                <h3>Analyse & Stratégie</h3>
+                            </header>
+                            <p>
+                                - Études de marché<br />
+                                - Veille concurrentielle<br />
+                                - Analyse des performances<br />
+                                - Définition d'objectifs<br />
+                                - Élaboration de stratégies
+                            </p>
+                        </article>
+                    </div>
+
+                </div>
+
+                <!-- CV et Lettre de motivation -->
+                <div class="row cv-row">
+
+    <div class="col-6 col-12-mobile">
+        <article class="item">
+            <header>
+                <h3>Mon CV</h3>
+            </header>
+            <p>
+                Découvrez mon parcours, ma formation et mes expériences.
+            </p>
+            <a href="CV.pdf" target="_blank" class="button">
+                Consulter mon CV
+            </a>
+        </article>
+    </div>
+
+    <div class="col-6 col-12-mobile">
+        <article class="item">
+            <header>
+                <h3>Ma lettre de motivation</h3>
+            </header>
+			<p>
+                Retrouvez ma lettre de motivation et mes objectifs professionnels.
+            </p>
+            <a href="LM.pdf" target="_blank" class="button">
+                Consulter ma lettre
+            </a>
+        </article>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Portfolio -->
+        <section id="portfolio" class="two">
+            <div class="container">
+
+                <header>
+                    <h2>Portfolio</h2>
+                </header>
+
+                <p>
+                    Découvrez quelques-uns des projets réalisés au cours de ma formation
+                    et de mes expériences. Ils illustrent mes compétences en marketing,
+                    communication, commerce et création digitale.
+                </p>
+
+                <div class="row portfolio-grid">
+
+                    <div class="col-4 col-12-mobile">
+                        <article class="item project-card">
+                            <a href="exel.pdf" class="project-image project-placeholder"><img src="images/exel.jpg" alt="Création graphique réalisée sur EXEL" /></a>
+                            <header><h3>Excel</h3><p>Tableaux, traitement de données et analyses réalisés dans le cadre de ma formation.</p></header>
+                        </article>
+
+                        <article class="item project-card">
+                            <a href="canva.pdf" class="image fit project-image"><img src="images/projet-canva.jpg" alt="Création graphique réalisée sur Canva" /></a>
+                            <header><h3>Canva</h3><p>Créations visuelles, supports de communication et contenus graphiques.</p></header>
+                        </article>
+                    </div>
+
+                    <div class="col-4 col-12-mobile">
+                        <article class="item project-card"> 
+                            <a href="gimp.pdf"<div class="project-image project-placeholder"><img src="images/gimp.jpg" alt="Création graphique réalisée sur GIMP" /></a>
+                            <header><h3>GIMP</h3><p>Retouches photo et créations visuelles réalisées avec GIMP.</p></header>
+                        </article>
+
+                        <article class="item project-card">
+                           <a href="index.html" <div class="project-image project-placeholder"><img src="images/html.png" alt="Création de site internet" /></a>
+                            <header><h3>Projet Web – HTML / CSS</h3><p>Conception et personnalisation de pages web à partir d’un template.</p></header>
+                        </article>
+                    </div>
+
+                    <div class="col-4 col-12-mobile">
+                        <article class="item project-card">
+                            <!-- Remplacer ce bloc par une image de SAE lorsque tu l'auras choisie. -->
+                            <div class="project-image project-placeholder">Ajouter une photo ou un visuel de SAE</div>
+                            <header><h3>SAE</h3><p>Projets collectifs et mises en situation réalisés pendant le BUT Techniques de Commercialisation.</p></header>
+                        </article>
+
+                        <article class="item project-card">
+                            <!-- Remplacer ce bloc par une photo de stage lorsque tu l'auras choisie. -->
+                            <div class="project-image project-placeholder">Ajouter une photo de stage ou d'expérience</div>
+                            <header><h3>Stages & expériences</h3><p>Découverte du monde professionnel, missions réalisées et compétences développées.</p></header>
+                        </article>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="four">
+            <div class="container">
+
+                <header>
+                    <h2>Me contacter</h2>
+                </header>
+
+                <p class="contact-intro">
+                    Retrouvez ici mes coordonnées et mes réseaux professionnels.
+                    Vous pouvez copier mon adresse e-mail ou accéder directement à mes profils.
+                </p>
+
+                <div class="contact-list">
+                    <div class="contact-card">
+                        <span class="icon solid fa-envelope" aria-hidden="true"></span>
+                        <div class="contact-details">
+                            <h3>Adresse e-mail</h3>
+                            <p class="contact-value">TON-ADRESSE-MAIL</p>
+                            <a class="contact-action" href="mailto:TON-ADRESSE-MAIL">M'envoyer un e-mail</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <span class="icon brands fa-linkedin-in" aria-hidden="true"></span>
+                        <div class="contact-details">
+                            <h3>LinkedIn</h3>
+                            <p class="contact-value">linkedin.com/in/TON-PROFIL</p>
+                            <a class="contact-action" href="https://www.linkedin.com/in/TON-PROFIL/" target="_blank" rel="noopener">Voir mon profil</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <span class="icon brands fa-instagram" aria-hidden="true"></span>
+                        <div class="contact-details">
+                            <h3>Instagram</h3>
+                            <p class="contact-value">@TON-PSEUDO</p>
+                            <a class="contact-action" href="https://www.instagram.com/TON-PSEUDO/" target="_blank" rel="noopener">Voir mon compte</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <div id="footer">
+
+        <ul class="copyright">
+            <li>&copy; Nicolas Idrici</li>
+            <li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+        </ul>
+
+    </div>
+
+    <!-- Scripts du template Prologue : menu latéral repliable et navigation fluide -->
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/jquery.scrolly.min.js"></script>
+    <script src="assets/js/jquery.scrollex.min.js"></script>
+    <script src="assets/js/browser.min.js"></script>
+    <script src="assets/js/breakpoints.min.js"></script>
+    <script src="assets/js/util.js"></script>
+    <script src="assets/js/main.js"></script>
+
+</body>
+</html>
